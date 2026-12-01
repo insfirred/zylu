@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 
 class ApiService {
-  static final String _baseUrl = "http://127.0.0.1:8000/api";
+  static final String _baseUrl = "https://zylu-production.up.railway.app/api";
 
   final Dio _dio = Dio(
     BaseOptions(
