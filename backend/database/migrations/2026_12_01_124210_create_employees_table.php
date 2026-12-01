@@ -9,13 +9,20 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('employees', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+      public function up(): void
+  {
+      Schema::create('employees', function (Blueprint $table) {
+          $table->id();
+          $table->string('name');
+          $table->string('email')->unique();
+          $table->string('designation')->nullable();
+          $table->date('join_date');
+          $table->boolean('is_active')->default(true);
+          $table->timestamps();
+
+          $table->index('name');
+      });
+  }
 
     /**
      * Reverse the migrations.
