@@ -20,13 +20,13 @@ class Employee {
   });
 
   factory Employee.fromJson(Map<String, dynamic> json) => Employee(
-    id: json['id'],
-    name: json['name'],
-    email: json['email'],
-    designation: json['designation'],
-    joinDate: json['join_date'],
-    isActive: json['is_active'],
-    yearsOfService: json['years_of_service'],
-    isHighlighted: json['is_highlighted'],
+    id: json['id'] as int,
+    name: json['name'] as String,
+    email: json['email'] as String,
+    designation: json['designation'] as String,
+    joinDate: DateTime.parse(json['join_date'] as String),
+    isActive: json['is_active'] as bool,
+    yearsOfService: json['years_of_service'] as int,
+    isHighlighted: json['is_highlighted'] as bool,
   );
 }
