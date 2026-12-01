@@ -47,6 +47,11 @@ A full-stack employee management app with a **Laravel REST API** backend and a *
 
 Response includes `data` (employee list) and `meta` (total, limit, offset, has_more).
 
+## Live Demo
+
+- **API**: https://zylu-production.up.railway.app/api/employees
+- **APK Download**: [Google Drive](https://drive.google.com/file/d/1wsYufM2_O7Z7PbWvOeZEb5cjglfaXg1J/view?usp=sharing)
+
 ## Getting Started
 
 ### Prerequisites
