@@ -11,18 +11,18 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --optimize-autoloader --no-scripts --no-interaction
+RUN composer install --optimize-autoloader --no-scripts --no-interaction
 
 COPY . .
 
-RUN mkdir -p resources/views storage/framework/{sessions,views,cache} storage/logs \
+RUN mkdir -p resources/views storage/framework/{sessions,views,cache} storage/logs database \
+    && touch database/database.sqlite \
+    && php artisan migrate --force \
+    && php artisan db:seed --force \
+    && composer install --no-dev --optimize-autoloader --no-scripts --no-interaction \
     && php artisan config:cache \
     && php artisan route:cache \
     && php artisan view:cache
-
-RUN mkdir -p database && touch database/database.sqlite
-RUN php artisan migrate --force
-RUN php artisan db:seed --force
 
 EXPOSE 8080
 
