@@ -19,6 +19,8 @@ RUN mkdir -p resources/views storage/framework/{sessions,views,cache} storage/lo
     && touch database/database.sqlite \
     && php artisan migrate --force \
     && php artisan db:seed --force \
+    && php artisan config:clear \
+    && php artisan cache:clear \
     && composer install --no-dev --optimize-autoloader --no-scripts --no-interaction \
     && php artisan config:cache \
     && php artisan route:cache \
