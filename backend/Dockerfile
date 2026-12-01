@@ -22,6 +22,7 @@ RUN mkdir -p resources/views storage/framework/{sessions,views,cache} storage/lo
 
 RUN mkdir -p database && touch database/database.sqlite
 RUN php artisan migrate --force
+RUN php artisan db:seed --force
 
 EXPOSE 8080
 
