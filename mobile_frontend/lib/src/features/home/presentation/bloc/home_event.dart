@@ -1,8 +1,8 @@
 abstract class HomeEvent {}
 
 class FetchEmployees implements HomeEvent {
-  final int? offSet;
+  final int? offset;
   final int? limit;
 
-  const FetchEmployees({this.offSet, this.limit});
+  const FetchEmployees({this.offset, this.limit});
 }

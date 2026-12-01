@@ -31,7 +31,7 @@ class BottomInfoSheet extends StatelessWidget {
           ),
           SizedBox(height: 10),
           Text(
-            'And a user highlighted in green color represents that he/she completed more than 5 years with the organization',
+            'And a user highlighted in green color represents that he/she is active and completed more than 5 years with the organization',
           ),
           SizedBox(height: 30),
           GestureDetector(

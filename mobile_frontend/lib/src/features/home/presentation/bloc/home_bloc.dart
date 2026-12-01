@@ -8,10 +8,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final EmployeeRepo employeeRepo;
 
   HomeBloc({required this.employeeRepo}) : super(HomeInit()) {
-    on((event, emit) async {
+    on<FetchEmployees>((event, emit) async {
       try {
         emit(HomeLoading());
-        final employees = await employeeRepo.getEmployees();
+        final employees = await employeeRepo.getEmployees(
+          offset: event.offset,
+          limit: event.limit,
+        );
         emit(HomeLoaded(employees: employees));
       } catch (e) {
         emit(HomeError(errorMsg: e.toString()));

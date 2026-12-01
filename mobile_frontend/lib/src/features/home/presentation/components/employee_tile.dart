@@ -20,6 +20,8 @@ class EmployeeTile extends StatelessWidget {
         employee.email,
         style: TextStyle(color: employee.isHighlighted ? Colors.green : null),
       ),
+      tileColor:
+          employee.isHighlighted ? Color.fromARGB(255, 192, 244, 192) : null,
       leading: CircleAvatar(child: Icon(Icons.person)),
       trailing:
           employee.isActive
