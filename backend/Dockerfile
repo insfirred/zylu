@@ -15,7 +15,8 @@ RUN composer install --no-dev --optimize-autoloader --no-scripts --no-interactio
 
 COPY . .
 
-RUN php artisan config:cache \
+RUN mkdir -p resources/views storage/framework/{sessions,views,cache} storage/logs \
+    && php artisan config:cache \
     && php artisan route:cache \
     && php artisan view:cache
 
