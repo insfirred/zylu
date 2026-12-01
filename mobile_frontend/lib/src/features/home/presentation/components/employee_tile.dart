@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
 import '../../domain/entities/employee.dart';
+import 'employee_dialog.dart';
 
 class EmployeeTile extends StatelessWidget {
   const EmployeeTile({super.key, required this.employee});
@@ -11,6 +12,9 @@ class EmployeeTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      onTap: () {
+        _showEmployeeDialog(context);
+      },
       title: Text(
         employee.name,
         style: TextStyle(color: employee.isHighlighted ? Colors.green : null),
@@ -32,6 +36,13 @@ class EmployeeTile extends StatelessWidget {
                 repeat: true,
               )
               : null,
+    );
+  }
+
+  _showEmployeeDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => EmployeeDialog(e: employee),
     );
   }
 }
