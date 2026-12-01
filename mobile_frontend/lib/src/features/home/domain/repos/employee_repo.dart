@@ -1,0 +1,5 @@
+import '../entities/employee.dart';
+
+abstract class EmployeeRepo {
+  Future<List<Employee>> getEmployees();
+}
