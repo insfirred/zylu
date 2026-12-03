@@ -14,9 +14,18 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           offset: event.offset,
           limit: event.limit,
         );
-        emit(HomeLoaded(employees: employees, offset: event.offset ?? 0));
+        emit(HomeLoaded(employees: employees, offset: event.offset ?? 0, switchValue: state.switchValue));
       } catch (e) {
-        emit(HomeError(errorMsg: e.toString()));
+        emit(HomeError(errorMsg: e.toString(), switchValue: state.switchValue));
+      }
+    });
+
+    on<ToggleSwitch>((event, emit) {
+      if (state is HomeLoaded) {
+        final current = state as HomeLoaded;
+        emit(HomeLoaded(employees: current.employees, offset: current.offset, switchValue: event.value));
+      } else {
+        emit(HomeInit(switchValue: event.value));
       }
     });
   }

@@ -6,3 +6,9 @@ class FetchEmployees implements HomeEvent {
 
   const FetchEmployees({this.offset, this.limit});
 }
+
+class ToggleSwitch implements HomeEvent {
+  final bool value;
+
+  const ToggleSwitch({required this.value});
+}
